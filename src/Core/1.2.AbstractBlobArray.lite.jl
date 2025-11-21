@@ -36,7 +36,7 @@ lite_eltype(x::Type{AbstractBlobArray}) =
 
 lite_push!(
     B::AbstractBlobArray,
-    x::AbstractLiteBlob
+    x::AbstractLiteRecord
 ) = _lite_push!(B, x)
 
 lite_pop!(B::AbstractBlobArray) = 

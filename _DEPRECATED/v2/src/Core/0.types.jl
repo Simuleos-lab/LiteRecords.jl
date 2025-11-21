@@ -1,7 +1,7 @@
 ## --.- .- . -.- - . . . -.- . - -- - -- . .,.-. -
 # # Disc
 # RootNode
-#   |- LiteBlob.ljsonl
+#   |- LiteRecord.ljsonl
 #   |   |- LiteNode
 #   |   |   |- "key": val
 #   |   |   |- ...
@@ -12,9 +12,9 @@
 #   |   |- LiteNode ...
 #   |   |   
 #   |  
-#   |- LiteBlob.ljsonl ...
-#   |- LiteBlob.ljsonl ...
-#   |- LiteBlob.ljsonl ...
+#   |- LiteRecord.ljsonl ...
+#   |- LiteRecord.ljsonl ...
+#   |- LiteRecord.ljsonl ...
 #   |  
 #   |- # subfolders are ignored
 
@@ -36,20 +36,20 @@ RootNode(path::String; maxsize=200) = RootNode(path,
 
 # Abstracts
 # An object that implements TheLiteStandard
-abstract type AbstractLiteBlob end
+abstract type AbstractLiteRecord end
 abstract type AbstractLiteNode end
 
 # - base type
 # - mutable
-struct LiteBlob <: AbstractLiteBlob
+struct LiteRecord <: AbstractLiteRecord
     parent::RootNode
     depot::Vector{AbstractLiteNode}
 end
-LiteBlob(p::RootNode) = LiteBlob(p, [])
+LiteRecord(p::RootNode) = LiteRecord(p, [])
 
 # - A blob that is verified on construction (TAI)
 # - readonly
-struct HashedBlob <: AbstractLiteBlob
+struct HashedBlob <: AbstractLiteRecord
     parent::RootNode
     depot::Vector{AbstractLiteNode}
 end
@@ -66,11 +66,11 @@ HashedBlob(p::RootNode) = HashedBlob(p, [])
 # Data is in blob object
 # - one only source/depot of data
 struct LiteNode
-    parent::AbstractLiteBlob
+    parent::AbstractLiteRecord
     idx::Int
 end
 
-LiteNode(p::AbstractLiteBlob) = LiteNode(p, pushindex(p, idx))
+LiteNode(p::AbstractLiteRecord) = LiteNode(p, pushindex(p, idx))
 
 # #TODO: make HashNode too
 

@@ -200,7 +200,7 @@ let
     nd::StaticNode # if b1 was static too
     nd::DynamicNode # if b1 was dynamic too
 
-    global S = LiteBlob(RT) # stage blob
+    global S = LiteRecord(RT) # stage blob
     n = LiteNode(S)
 end
 

@@ -23,7 +23,7 @@
             - a flat vector of lite primitives
             - with max lenght 100
             - non-lite
-        - LiteBlob
+        - LiteRecord
             - A keypaired json object
                 - keys are strings
                 - values are primitives
@@ -35,7 +35,7 @@
 
 - **LiteRecords.jl** is an implementation
     - and more...
-    - `liteblob::Vector{LiteNode}`
+    - `LiteRecord::Vector{LiteNode}`
     - An `stage` system is available to aid recording
         - A `ljsonl` is just a `jsonl` with some extra type validation
         - It is `open`, that is, it is **mutable**
@@ -86,7 +86,7 @@
                     - cut all conections using the `gc`.
                         - which can be just a `Notice` node
                             - `{"notice.612gjg34": { "sign": "#SOME-KRYPTO-SIGN", "order": "#DELETE-COMMAND" }}`
-                    - If a missing liteblob is missing
+                    - If a missing LiteRecord is missing
                         - the user should/can 
                             - garbage collect it. 
     - # LITENODE content-indexed system
@@ -95,9 +95,9 @@
 
     # #WAIT #WAIT #WAIT
 
-    - `liteblob::Vector{LiteNode}`
+    - `LiteRecord::Vector{LiteNode}`
         - This is not convenient if we want to sign each `BlobNode` too
-        - we can have `liteblob::OrderedDict{String, LiteNode}`
+        - we can have `LiteRecord::OrderedDict{String, LiteNode}`
             - where the key contains the `hash256(blobcontent)`
 
     - I can support mutiple files with the same hash
@@ -113,14 +113,14 @@
     - # ZERO DATA/CONTEXT OUTSIDE LITE BLOBs
     
     - # SOLUTION litenode signing
-    - We can still use `liteblob::Vector{LiteNode}`
+    - We can still use `LiteRecord::Vector{LiteNode}`
     - We can have the litenode hashes in another staged node 
         - at closing we close the hash registry
-        - we include a new litenode in the `cargo` liteblob.
+        - we include a new litenode in the `cargo` LiteRecord.
             - describing how to find the signature node
 
     - # SOLUTION litenode signing
-        - `liteblob::Dict{String, LiteNode}` for "closed" LiteRecords
+        - `LiteRecord::Dict{String, LiteNode}` for "closed" LiteRecords
             - `String` hashed/signed from LiteNode content
             / This helps with the universal addressing
         - `stageblob::Vector{LiteNode}` for "staged" LiteRecords
@@ -148,7 +148,7 @@
     - All is revalidated
         - litenodes
             - `hash(content) \\subset blobkey`
-        - liteblob
+        - LiteRecord
             - `hash(content) \\subset filename`
         - blobfolder
             - `hash(blobfiles) \\subset filename(folderhash)`
@@ -217,7 +217,7 @@
 
 
 
-- # Simuleos LiteBlob system
+- # Simuleos LiteRecord system
 - keep all you committed
     - error and dumb tests are also part of science
     - You will actually have a research jornal, finally.

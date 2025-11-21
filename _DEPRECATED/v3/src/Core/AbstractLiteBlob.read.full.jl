@@ -102,7 +102,7 @@
 # # - #VALIDATORS -> BlobType
 # # - They ALL use the same file
 # #   - and do not change its content
-# # - LiteBlob (by default) validates only with
+# # - LiteRecord (by default) validates only with
 # #   - filehash (compared with filename (contains))
 
 # # #IDEA
