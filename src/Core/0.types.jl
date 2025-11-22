@@ -1,7 +1,7 @@
 # Core types
 # TODO: Add type parameters
 abstract type AbstractLiteObj end
-abstract type AbstractLiteBlob <: AbstractLiteObj end
+abstract type AbstractLiteRecord <: AbstractLiteObj end
 abstract type AbstractBlobArray <: AbstractLiteObj end
 
 # TODO/TAI Is this needed?
@@ -9,7 +9,7 @@ abstract type AbstractBlobArray <: AbstractLiteObj end
 abstract type AbstractBlobDict end 
 
 # A dict like struct
-struct LiteBlob <: AbstractLiteBlob
+struct LiteRecord <: AbstractLiteRecord
     # primary storage (Lite "standard")
     __depot__::OrderedDict{String,Any}
 
@@ -18,20 +18,20 @@ struct LiteBlob <: AbstractLiteBlob
     __extras__::Dict{String,Any}
 end
 
-LiteBlob() = LiteBlob(OrderedDict(), Dict())
+LiteRecord() = LiteRecord(OrderedDict(), Dict())
 
 # A vector of LiteRecords
-struct LiteBlobArray{T<:AbstractLiteBlob} <: AbstractBlobArray
+struct LiteRecordArray{T<:AbstractLiteRecord} <: AbstractBlobArray
     __depot__::Vector{T}
     __extras__::Dict{String,Any}
 end
 
 # Convenience: allow construction from just a vector
-function LiteBlobArray(
+function LiteRecordArray(
     depot::Vector{T}
-) where {T<:AbstractLiteBlob}
-    LiteBlobArray{T}(depot, Dict())
+) where {T<:AbstractLiteRecord}
+    LiteRecordArray{T}(depot, Dict())
 end
 
-LiteBlobArray{T}() where {T<:AbstractLiteBlob} = 
-    LiteBlobArray(Vector{T}())
+LiteRecordArray{T}() where {T<:AbstractLiteRecord} = 
+    LiteRecordArray(Vector{T}())

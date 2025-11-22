@@ -23,24 +23,24 @@
 
 ## Usage
 
-`LiteBlob` is a lightweight key–value container that behaves like a dictionary but is extensible for custom blob types.
+`LiteRecord` is a lightweight key–value container that behaves like a dictionary but is extensible for custom blob types.
 
-### Creating a LiteBlob
+### Creating a LiteRecord
 
 ```julia
-using MyLiteBlobPackage  # replace with your package/module name
+using MyLiteRecordPackage  # replace with your package/module name
 
 # Empty blob
-b = LiteBlob()
+b = LiteRecord()
 
 # Construct from Dict
-b = LiteBlob(Dict("a" => 1, "b" => 2))
+b = LiteRecord(Dict("a" => 1, "b" => 2))
 
 # Construct from pairs
-b = LiteBlob(["x" => 42, "y" => 99])
+b = LiteRecord(["x" => 42, "y" => 99])
 
 # Construct from NamedTuple
-b = LiteBlob((foo = "bar", spam = 123))
+b = LiteRecord((foo = "bar", spam = 123))
 ````
 
 ### Basic Operations
@@ -66,7 +66,7 @@ merge!(b, Dict("z" => 100))
 
 ### Iteration
 
-`LiteBlob` supports the standard Julia iteration interface and yields `Pair{String,Any}` objects:
+`LiteRecord` supports the standard Julia iteration interface and yields `Pair{String,Any}` objects:
 
 ```julia
 for (k, v) in b
@@ -100,7 +100,7 @@ nthp = lite_nthpair(b, 1)   # get the first key=>value pair
 To define a custom subtype with the same dictionary-like behavior, just implement `blob_dict(::YourType)`:
 
 ```julia
-struct MyBlob <: AbstractLiteBlob
+struct MyBlob <: AbstractLiteRecord
     store::Dict{String,Any}
 end
 
@@ -108,7 +108,7 @@ blob_dict(x::MyBlob) = x.store
 
 # MyBlob now supports getindex, setindex!, iteration, etc.
 mb = MyBlob(Dict("foo" => 1))
-@show mb["foo"]  # works just like LiteBlob
+@show mb["foo"]  # works just like LiteRecord
 ```
 
 This design makes it easy to create specialized blobs while automatically inheriting all dictionary-like operations.

@@ -1,4 +1,4 @@
-# - notes at AbstractLiteBlob._lite also apply here
+# - notes at AbstractLiteRecord._lite also apply here
 
 ############################
 # MARK: Array interface
@@ -46,14 +46,14 @@ end
 ############################
 
 function _lite_eltype(::Type{AbstractBlobArray})
-    return AbstractLiteBlob
+    return AbstractLiteRecord
 end
 
 # --- Simple mutating utilities ---
 
 function _lite_push!(
     B::AbstractBlobArray,
-    x::AbstractLiteBlob
+    x::AbstractLiteRecord
 )
     return push!(__depot__(B), x)
 end

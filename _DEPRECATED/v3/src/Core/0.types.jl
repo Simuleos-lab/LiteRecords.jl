@@ -1,13 +1,13 @@
 ## -..-.. . .- -- - . . . ..-.. .- .- - .-- .-...- 
 # Abstracts
 abstract type AbstractLiteObject end
-abstract type AbstractLiteBlob <: AbstractLiteObject end
+abstract type AbstractLiteRecord <: AbstractLiteObject end
 abstract type AbstractLiteNode <: AbstractLiteObject end
 
 ## -..-.. . .- -- - . . . ..-.. .- .- - .-- .-...- 
 # - `RootBlob`
 #     - The root of the tree
-#     - RootBlob -> AbstractLiteBlob -> AbstractLiteNode -> LiteData
+#     - RootBlob -> AbstractLiteRecord -> AbstractLiteNode -> LiteData
 struct RootBlob
     path::String
     extras::Dict{String, Any}
@@ -22,7 +22,7 @@ RootBlob(path::String) = RootBlob(path, Dict())
 #   - no parents
 #   - implement the lite protocole
 #   - it contains its own repo
-struct FreeBlob <: AbstractLiteBlob
+struct FreeBlob <: AbstractLiteRecord
     depot::Dict{String, Any}
     extras::Dict{String, Any}
 end
@@ -32,7 +32,7 @@ end
 #   - random-hash in the name
 #   - mutable
 #   - its file can be deleted
-struct DynamicBlob <: AbstractLiteBlob
+struct DynamicBlob <: AbstractLiteRecord
     parent::RootBlob
     name::String
     depot::Vector{AbstractDict}
@@ -49,7 +49,7 @@ DynamicBlob(parent::RootBlob, name::String, depot) =
 #       - maybe just on blob merging
 #     - a committed blob
 #     - you keep what you commit
-struct StaticBlob <: AbstractLiteBlob
+struct StaticBlob <: AbstractLiteRecord
     parent::RootBlob
     name::String
     depot::Vector{AbstractDict}
@@ -120,7 +120,7 @@ end
 # ## --.- .- . -.- - . . . -.- . - -- - -- . .,.-. -
 # # # Disc
 # # RootNode
-# #   |- LiteBlob.ljsonl
+# #   |- LiteRecord.ljsonl
 # #   |   |- LiteNode
 # #   |   |   |- "key": val
 # #   |   |   |- ...
@@ -131,9 +131,9 @@ end
 # #   |   |- LiteNode ...
 # #   |   |   
 # #   |  
-# #   |- LiteBlob.ljsonl ...
-# #   |- LiteBlob.ljsonl ...
-# #   |- LiteBlob.ljsonl ...
+# #   |- LiteRecord.ljsonl ...
+# #   |- LiteRecord.ljsonl ...
+# #   |- LiteRecord.ljsonl ...
 # #   |  
 # #   |- # subfolders are ignored
 
@@ -155,20 +155,20 @@ end
 
 # # Abstracts
 # # An object that implements TheLiteStandard
-# abstract type AbstractLiteBlob end
+# abstract type AbstractLiteRecord end
 # abstract type AbstractLiteNode end
 
 # # - base type
 # # - mutable
-# struct LiteBlob <: AbstractLiteBlob
+# struct LiteRecord <: AbstractLiteRecord
 #     parent::RootNode
 #     depot::Vector{AbstractLiteNode}
 # end
-# LiteBlob(p::RootNode) = LiteBlob(p, [])
+# LiteRecord(p::RootNode) = LiteRecord(p, [])
 
 # # - A blob that is verified on construction (TAI)
 # # - readonly
-# struct HashedBlob <: AbstractLiteBlob
+# struct HashedBlob <: AbstractLiteRecord
 #     parent::RootNode
 #     depot::Vector{AbstractLiteNode}
 # end
@@ -185,11 +185,11 @@ end
 # # Data is in blob object
 # # - one only source/depot of data
 # struct LiteNode
-#     parent::AbstractLiteBlob
+#     parent::AbstractLiteRecord
 #     idx::Int
 # end
 
-# LiteNode(p::AbstractLiteBlob) = LiteNode(p, pushindex(p, idx))
+# LiteNode(p::AbstractLiteRecord) = LiteNode(p, pushindex(p, idx))
 
 # # #TODO: make HashNode too
 

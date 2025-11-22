@@ -110,7 +110,7 @@ lite_jsonline(args...; kwargs...) =
     _lite_jsonline(args...; kwargs...)
 
 # --- Example ------------------------------------------------------------------
-# b = LiteBlob()
+# b = LiteRecord()
 # b["a"] = 1
 # b["b"] = 2
 # @show haskey(b, "a")      # true

@@ -30,7 +30,7 @@ include("Core/1.1.AbstractLiteRecord.lite.jl")
 include("Core/1.2.AbstractBlobArray._lite.jl")
 include("Core/1.2.AbstractBlobArray.base.jl")
 include("Core/1.2.AbstractBlobArray.lite.jl")
-include("Core/1.3.LiteBlob.base.jl")
+include("Core/1.3.LiteRecord.base.jl")
 include("Core/1.4.BlobArray.base.jl")
 
 
